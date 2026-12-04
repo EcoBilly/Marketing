@@ -8,269 +8,293 @@
 @font-face{font-family:P;src:url(fonts/Pretendard-Medium.otf);font-weight:500}
 @font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.otf);font-weight:600}
 @font-face{font-family:P;src:url(fonts/Pretendard-Bold.otf);font-weight:700}
-@font-face{font-family:P;src:url(fonts/Pretendard-ExtraBold.otf);font-weight:800}
-@font-face{font-family:P;src:url(fonts/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:S;src:url(fonts/noto-serif-kr-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:S;src:url(fonts/noto-serif-kr-korean-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(fonts/noto-serif-kr-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:S;src:url(fonts/noto-serif-kr-korean-700-normal.woff2);font-weight:700}
+@font-face{font-family:S;src:url(fonts/noto-serif-kr-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:S;src:url(fonts/noto-serif-kr-korean-900-normal.woff2);font-weight:900}
 :root{
-  --navy:#0a2540; --deep:#0e4c7a; --ocean:#1679c9; --aqua:#16b8c4; --mint:#e6f8f8;
-  --sand:#fff7e8; --coral:#ff6b5b; --ink:#1d2a36; --sub:#56677a; --mark:#ffe36e;
+  --ink:#10242f;      /* 진한 바다 잉크 */
+  --deep:#16384a;
+  --sea:#3d7a8c;      /* 차분한 청록 */
+  --mist:#a9c3c9;
+  --cream:#f5f0e6;    /* 모래빛 크림 */
+  --sand:#e9e0cf;
+  --line:#d8cfbd;
+  --accent:#c98a5b;   /* 노을빛 포인트 */
+  --text:#2a3439; --sub:#6b7377;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#d9e4ec}
-#poster{width:860px;margin:0 auto;background:#fff;font-family:P,sans-serif;color:var(--ink);
-  letter-spacing:-0.02em;word-break:keep-all;overflow:hidden}
-mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px}
-b{font-weight:700}
+body{background:#cfd6d6}
+#poster{width:860px;margin:0 auto;background:var(--cream);font-family:P,sans-serif;color:var(--text);
+  letter-spacing:-0.015em;word-break:keep-all;overflow:hidden}
+.serif{font-family:S,serif}
+em.hl{font-style:normal;color:var(--sea);font-weight:700}
+section{padding:96px 72px}
+
+/* section head */
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.head .no{font-family:S,serif;font-size:20px;font-weight:600;color:var(--accent)}
+.head .en{margin-left:auto;font-size:14px;font-weight:600;letter-spacing:.24em;color:var(--sub)}
+h2{font-family:S,serif;font-size:40px;font-weight:700;line-height:1.35;color:var(--ink);letter-spacing:-0.03em}
 
 /* HERO */
-.hero{position:relative;height:760px;background:url(img/sea1.jpg) center/cover;color:#fff;
-  display:flex;flex-direction:column;justify-content:flex-end;padding:0 64px 72px}
+.hero{position:relative;height:900px;background:url(img/sea1.jpg) center 40%/cover;color:#fff;
+  display:flex;flex-direction:column;padding:64px 72px 80px}
 .hero::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(10,37,64,.15) 0%,rgba(10,37,64,.35) 40%,rgba(10,37,64,.92) 100%)}
+  background:linear-gradient(180deg,rgba(16,36,47,.55) 0%,rgba(16,36,47,.1) 28%,rgba(16,36,47,.35) 55%,rgba(16,36,47,.95) 100%)}
 .hero>*{position:relative}
-.badge{display:inline-flex;gap:8px;align-items:center;align-self:flex-start;background:var(--coral);
-  font-weight:800;font-size:20px;padding:10px 20px;border-radius:999px;margin-bottom:28px}
-.hero .pre{font-size:30px;font-weight:600;opacity:.95;margin-bottom:14px}
-.hero h1{font-size:64px;line-height:1.18;font-weight:900;letter-spacing:-0.04em}
-.hero h1 em{font-style:normal;color:var(--mark)}
-.hero .who{margin-top:30px;font-size:22px;font-weight:500;opacity:.9;
-  padding-top:24px;border-top:1px solid rgba(255,255,255,.3)}
-.hero .who b{font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;letter-spacing:.24em}
+.top .brand{font-family:S,serif;font-size:22px;letter-spacing:.08em;font-weight:700}
+.hero .body{margin-top:auto}
+.hero .kicker{display:inline-block;font-size:17px;font-weight:600;letter-spacing:.06em;
+  border:1px solid rgba(255,255,255,.6);padding:9px 18px;border-radius:999px;margin-bottom:30px}
+.hero .pre{font-size:26px;font-weight:500;opacity:.9;margin-bottom:18px}
+.hero h1{font-family:S,serif;font-size:66px;line-height:1.28;font-weight:900;letter-spacing:-0.04em}
+.hero h1 span{color:#e7c9a5}
+.hero .meta{display:flex;gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.35)}
+.hero .meta div{flex:1;padding:22px 0 0;font-size:15px;letter-spacing:.08em;color:rgba(255,255,255,.7);font-weight:600}
+.hero .meta b{display:block;margin-top:8px;font-size:23px;letter-spacing:-0.02em;color:#fff;font-weight:700}
 
-/* SECTIONS */
-section{padding:84px 64px}
-.eyebrow{font-size:17px;font-weight:800;color:var(--aqua);letter-spacing:.14em;margin-bottom:12px}
-h2{font-size:42px;font-weight:900;line-height:1.28;color:var(--navy);letter-spacing:-0.04em;margin-bottom:36px}
-p.lead{font-size:23px;line-height:1.75;color:var(--sub)}
+/* intro */
+.intro{text-align:center;padding:110px 90px}
+.intro .quote{font-family:S,serif;font-size:34px;line-height:1.6;font-weight:600;color:var(--ink)}
+.intro .quote span{color:var(--sea)}
+.intro .rule{width:40px;height:2px;background:var(--accent);margin:34px auto}
+.intro p{font-size:21px;line-height:1.8;color:var(--sub)}
+.intro .trio{display:flex;justify-content:center;gap:0;margin-top:44px}
+.intro .trio div{padding:0 30px;font-size:19px;font-weight:700;color:var(--deep);letter-spacing:.02em}
+.intro .trio div+div{border-left:1px solid var(--line)}
 
-.intro{text-align:center;background:var(--mint)}
-.intro .tags{display:flex;justify-content:center;gap:12px;margin:8px 0 30px}
-.intro .tags span{background:#fff;color:var(--deep);font-weight:800;font-size:22px;padding:14px 24px;
-  border-radius:16px;box-shadow:0 4px 14px rgba(14,76,122,.1)}
-.intro p{font-size:26px;line-height:1.7;font-weight:600;color:var(--navy)}
-
-/* numbered list */
-.nlist{list-style:none;display:flex;flex-direction:column;gap:16px}
-.nlist li{display:flex;gap:22px;align-items:flex-start;background:#f4f8fb;border-radius:20px;padding:26px 28px}
-.nlist .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ocean);color:#fff;
-  font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:2px}
-.nlist .t{font-size:23px;line-height:1.6;font-weight:600}
-.nlist .t small{display:block;font-size:19px;font-weight:500;color:var(--sub);margin-top:4px}
+/* numbered */
+.items{list-style:none}
+.items li{display:grid;grid-template-columns:70px 1fr;padding:28px 0;border-bottom:1px solid var(--line)}
+.items li:first-child{padding-top:0}
+.items .n{font-family:S,serif;font-size:26px;font-weight:700;color:var(--accent);line-height:1.4}
+.items .t{font-size:22px;line-height:1.65;font-weight:500;color:var(--text)}
+.items .t strong{font-weight:700;color:var(--ink)}
+.items .t small{display:block;font-size:18px;color:var(--sub);margin-top:6px;font-weight:400}
+.white{background:#fffdf8}
 
 /* photos */
-.photos{padding-top:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ph{position:relative;border-radius:20px;overflow:hidden}
+.gallery{padding:0 72px 96px;background:#fffdf8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{margin:0}
+.ph .im{border-radius:6px;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
-.ph.tall{height:420px}.ph.wide{height:250px}
-.ph figcaption{position:absolute;left:14px;bottom:14px;background:rgba(10,37,64,.75);color:#fff;
-  font-size:17px;font-weight:700;padding:8px 14px;border-radius:999px}
+.ph.tall .im{height:440px}.ph.wide .im{height:260px}
+.ph figcaption{font-size:15px;color:var(--sub);margin-top:12px;font-weight:500;letter-spacing:.01em}
+.ph figcaption b{font-family:S,serif;color:var(--accent);margin-right:8px;font-weight:700}
 
-.under{background:var(--navy);color:#fff}
+/* underwater */
+.under{background:var(--ink);color:#fff}
+.under .head{border-color:rgba(255,255,255,.15)}
+.under .head .en{color:var(--mist)}
 .under h2{color:#fff}
-.under p.lead{color:#b9cde0;margin-bottom:36px}
-.under p.lead mark{background:linear-gradient(transparent 55%,rgba(22,184,196,.55) 55%);color:#fff}
-.under .stack{display:flex;flex-direction:column;gap:14px}
-.under .stack img{display:block;width:100%;border-radius:20px}
+.under .lead{font-size:21px;line-height:1.8;color:var(--mist);margin:-14px 0 40px}
+.under .lead b{color:#fff;font-weight:600}
+.under .stack{display:flex;flex-direction:column;gap:12px}
+.under .stack img{display:block;width:100%;border-radius:6px}
 
-/* check list */
-.who-sec{background:var(--sand)}
-.clist{list-style:none;display:flex;flex-direction:column;gap:14px}
-.clist li{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:24px 28px;
-  font-size:23px;font-weight:600;line-height:1.5;box-shadow:0 3px 12px rgba(160,120,40,.08)}
-.clist li::before{content:"✓";flex:none;width:38px;height:38px;border-radius:50%;background:var(--coral);
-  color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+/* looking for */
+.who{background:var(--sand)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.w{background:var(--cream);border-radius:6px;padding:30px 28px 32px;min-height:190px;display:flex;flex-direction:column}
+.w .n{font-family:S,serif;font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:auto}
+.w p{font-size:22px;line-height:1.55;font-weight:600;color:var(--ink);margin-top:26px}
+.closing{margin-top:44px;padding:34px 0 0;border-top:1px solid var(--line);
+  font-family:S,serif;font-size:26px;line-height:1.65;font-weight:600;color:var(--ink);text-align:center}
+.closing span{color:var(--sea)}
 
-.note{margin-top:28px;background:var(--navy);color:#fff;border-radius:20px;padding:30px 32px;
-  font-size:22px;line-height:1.7;font-weight:500}
-.note mark{background:linear-gradient(transparent 55%,rgba(255,227,110,.45) 55%);color:#fff}
-
-/* info table */
-.info{background:#f4f8fb}
-.table{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(14,76,122,.08)}
-.row{display:flex;border-bottom:1px solid #e6edf3}
-.row:last-child{border:none}
-.row .k{flex:none;display:flex;align-items:center;width:200px;background:#eef5fb;color:var(--deep);font-weight:800;font-size:21px;padding:24px 26px}
-.row .v{font-size:22px;font-weight:600;line-height:1.55;padding:24px 26px}
-.row .v small{display:block;font-size:18px;color:var(--sub);font-weight:500;margin-top:2px}
+/* info */
+.dl{border-top:2px solid var(--ink)}
+.dl .r{display:grid;grid-template-columns:190px 1fr;padding:24px 4px;border-bottom:1px solid var(--line)}
+.dl .k{font-size:18px;font-weight:700;color:var(--sea);letter-spacing:.02em;padding-top:2px}
+.dl .v{font-size:22px;font-weight:600;color:var(--ink);line-height:1.55}
+.dl .v small{display:block;font-size:18px;color:var(--sub);font-weight:400;margin-top:4px}
+.dl .v .tag{display:inline-block;background:var(--ink);color:#fff;font-size:16px;font-weight:600;
+  padding:4px 12px;border-radius:999px;margin-left:10px;vertical-align:3px}
 
 /* benefits */
-.ben{display:flex;flex-direction:column;gap:16px}
-.card{border-radius:22px;padding:30px 32px;background:linear-gradient(135deg,#e9f6ff,#e6fbf8);position:relative}
-.card .num{font-size:16px;font-weight:900;color:var(--aqua);letter-spacing:.12em;margin-bottom:8px}
-.card h3{font-size:25px;font-weight:800;line-height:1.5;color:var(--navy)}
-.card p{font-size:20px;line-height:1.65;color:var(--sub);margin-top:8px;font-weight:500}
-.card .val{display:inline-block;margin-top:14px;background:var(--coral);color:#fff;font-weight:800;
-  font-size:19px;padding:8px 16px;border-radius:999px}
-.card.hl{background:var(--navy)}
-.card.hl h3{color:#fff}.card.hl p{color:#b9cde0}
-.card.hl .big{font-size:40px;font-weight:900;color:var(--mark);margin-top:10px;letter-spacing:-0.03em}
-.msg{margin-top:30px;font-size:22px;line-height:1.75;color:var(--sub);text-align:center}
-.msg b{color:var(--navy)}
+.ben{display:flex;flex-direction:column;gap:12px}
+.b{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:#fffdf8;
+  border:1px solid var(--line);border-radius:6px;padding:30px 32px}
+.b .n{font-family:S,serif;font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:10px}
+.b h3{font-size:22px;font-weight:600;line-height:1.6;color:var(--ink)}
+.b .price{text-align:right;font-family:S,serif;color:var(--sea);font-weight:700;font-size:30px;white-space:nowrap}
+.b .price small{display:block;font-family:P;font-size:14px;color:var(--sub);font-weight:500;letter-spacing:.06em}
+.feature{background:var(--deep);color:#fff;border-radius:6px;padding:44px 40px;margin-top:4px;position:relative;overflow:hidden}
+.feature .n{font-family:S,serif;font-size:15px;font-weight:700;color:#e7c9a5;letter-spacing:.1em;margin-bottom:14px}
+.feature p{font-size:20px;line-height:1.75;color:var(--mist)}
+.feature .big{font-family:S,serif;font-size:46px;font-weight:900;line-height:1.3;margin-top:16px;letter-spacing:-0.03em}
+.feature .big span{color:#e7c9a5}
+.msg{margin-top:46px;text-align:center;font-size:20px;line-height:1.85;color:var(--sub)}
+.msg b{color:var(--ink);font-weight:600}
+.msg .ps{display:block;margin-top:14px;font-size:17px}
 
 /* apply */
-.apply{background:linear-gradient(180deg,#fff 0%,var(--mint) 100%)}
-.req{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 34px}
-.req span{background:#fff;border:2px solid #cfe6ee;color:var(--deep);font-size:20px;font-weight:700;
-  padding:11px 18px;border-radius:999px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ct{border-radius:22px;padding:28px 28px;color:#fff}
-.ct.kakao{background:#fee500;color:#3a1d1d}
-.ct.tel{background:var(--navy)}
-.ct .l{font-size:17px;font-weight:800;opacity:.75;margin-bottom:10px}
-.ct .big{font-size:30px;font-weight:900;letter-spacing:-0.03em}
-.ct .s{font-size:17px;font-weight:600;margin-top:10px;opacity:.8;line-height:1.5}
-.small-note{font-size:19px;color:var(--sub);margin-top:22px;line-height:1.6}
+.apply{background:#fffdf8}
+.apply .lead{font-size:21px;color:var(--sub);margin:-14px 0 28px}
+.req{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:40px}
+.req div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 22px;font-size:19px;font-weight:600;color:var(--ink)}
+.req div b{font-family:S,serif;color:var(--accent);margin-right:10px;font-weight:700}
+.contact{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.ct{border-radius:6px;padding:32px 30px}
+.ct .l{font-size:14px;font-weight:700;letter-spacing:.16em;margin-bottom:14px}
+.ct .big{font-family:S,serif;font-size:32px;font-weight:700;letter-spacing:-0.02em}
+.ct .s{font-size:17px;margin-top:12px;line-height:1.6}
+.ct.k{background:var(--ink);color:#fff}.ct.k .l{color:#e7c9a5}.ct.k .s{color:var(--mist)}
+.ct.t{background:var(--sand);color:var(--ink)}.ct.t .l{color:var(--sea)}.ct.t .s{color:var(--sub)}
 
-footer{background:var(--navy);color:#fff;text-align:center;padding:64px 64px 70px}
-footer .logo{font-size:38px;font-weight:900;letter-spacing:-0.03em}
-footer .logo span{color:var(--aqua)}
-footer p{font-size:21px;line-height:1.75;color:#b9cde0;margin-top:16px}
-footer .cta{display:inline-block;margin-top:26px;background:var(--aqua);color:#fff;font-weight:800;
-  font-size:23px;padding:16px 34px;border-radius:999px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:80px 72px 84px;border-top:1px solid rgba(255,255,255,.08)}
+footer .brand{font-family:S,serif;font-size:34px;font-weight:700;letter-spacing:.1em}
+footer .sub{font-size:14px;letter-spacing:.3em;color:var(--mist);margin-top:10px}
+footer p{font-size:20px;line-height:1.8;color:var(--mist);margin-top:30px}
+footer .cta{display:inline-block;margin-top:30px;border:1px solid #e7c9a5;color:#e7c9a5;font-weight:600;
+  font-size:20px;padding:15px 36px;border-radius:999px}
 </style>
 </head>
 <body>
 <div id="poster">
 
-<!-- ① 상단 타이틀 -->
+<!-- 상단 타이틀 -->
 <header class="hero">
-  <div class="badge">🐬 STAFF 모집 · 상시</div>
-  <div class="pre">바다를 좋아하는 사람을 초대합니다.</div>
-  <h1>물에서 즐기면서<br><em>함께 일할 스태프</em> 모집</h1>
-  <div class="who">저희는 제주도 서귀포에 위치한 <b>에코다이버스</b>입니다.</div>
+  <div class="top"><span class="brand">ECODIVERS</span><span>JEJU · SEOGWIPO</span></div>
+  <div class="body">
+    <div class="kicker">STAFF RECRUITMENT · 상시 모집</div>
+    <div class="pre">바다를 좋아하는 사람을 초대합니다.</div>
+    <h1>물에서 즐기면서<br><span>함께 일할 스태프</span>를<br>모집합니다</h1>
+    <div class="meta">
+      <div>모집 인원<b>남녀 4명</b></div>
+      <div>근무 기간<b>2개월 이상</b></div>
+      <div>숙식<b>제공</b></div>
+    </div>
+  </div>
 </header>
 
-<!-- ② 소개 -->
-<section class="intro">
-  <div class="eyebrow">ABOUT US</div>
-  <div class="tags"><span>🤿 스쿠버다이빙</span><span>🐠 프리다이빙</span><span>🚤 호핑투어</span></div>
-  <p>스쿠버다이빙 · 프리다이빙 · 호핑투어 전문샵입니다.<br>
-  물을 좋아하는 분들에겐 <mark>최적의 선택</mark>이 될 거예요.</p>
+<!-- 소개 -->
+<section class="intro white">
+  <div class="quote">저희는 제주도 서귀포에 위치한<br><span>에코다이버스</span>입니다.</div>
+  <div class="rule"></div>
+  <p>스쿠버다이빙과 프리다이빙, 그리고 호핑투어 전문샵입니다.<br>물을 좋아하는 분들에겐 최적의 선택이 될 거예요.</p>
+  <div class="trio"><div>SCUBA DIVING</div><div>FREEDIVING</div><div>HOPPING TOUR</div></div>
 </section>
 
-<!-- ③ 장점 -->
+<!-- 장점 -->
 <section>
-  <div class="eyebrow">WHY ECODIVERS</div>
-  <h2>에코다이버스의 장점</h2>
-  <ol class="nlist">
-    <li><span class="n">1</span><div class="t">제주도에서 몇 안 되는 <mark>자체 보트를 2대</mark> 보유하고 있습니다.<small>배가 있는 것과 없는 건 천지 차이랍니다.</small></div></li>
-    <li><span class="n">2</span><div class="t">스쿠버다이빙과 프리다이빙 <mark>강사평가관</mark>이 있어, 적성에 맞을 경우 강사까지 원활하게 진행할 수 있습니다.<small>물론 기초를 배울 때도 더 잘 배울 수 있겠죠?</small></div></li>
-    <li><span class="n">3</span><div class="t">샵에서 <mark>도보 5분 거리에 숙소</mark>가 있습니다.<small>2층 침대로 되어 있는 방을 사용하시게 됩니다.</small></div></li>
-    <li><span class="n">4</span><div class="t">숙소 주변에 <mark>바닷가와 공원</mark>, 올레시장과 이중섭거리, 천지연폭포 등 관광지와 볼거리가 아주 많습니다.</div></li>
-    <li><span class="n">5</span><div class="t"><mark>6.4톤급 보트</mark>를 가지고 있어서 낚시도 배우고 즐길 수 있습니다 :)</div></li>
-    <li><span class="n">6</span><div class="t"><mark>주 5일 근무 · 2일 휴무</mark>이지만, 쉬는 날에도 호핑투어나 낚시 등 배를 타고 즐길 수 있습니다.</div></li>
-    <li><span class="n">7</span><div class="t"><mark>돌고래</mark>와 함께하는 프리다이빙·스쿠버다이빙의 기회도 있습니다.</div></li>
+  <div class="head"><span class="no">01</span><h2>에코다이버스의 장점</h2><span class="en">WHY US</span></div>
+  <ol class="items">
+    <li><span class="n">01</span><div class="t">제주도에서 몇 안 되는 <strong>자체 보트를 2대</strong> 보유하고 있습니다.<small>배가 있는 것과 없는 건 천지 차이랍니다.</small></div></li>
+    <li><span class="n">02</span><div class="t">스쿠버다이빙과 프리다이빙 <strong>강사평가관</strong>이 있어, 적성에 맞을 경우 강사까지 원활하게 진행할 수 있습니다.<small>물론 기초를 배울 때도 더 잘 배울 수 있겠죠?</small></div></li>
+    <li><span class="n">03</span><div class="t">샵에서 <strong>도보 5분 거리에 숙소</strong>가 있습니다.<small>2층 침대로 되어 있는 방을 사용하시게 됩니다.</small></div></li>
+    <li><span class="n">04</span><div class="t">숙소 주변에 <strong>바닷가와 공원</strong>, 올레시장과 이중섭거리, 천지연폭포 등 관광지와 볼거리가 아주 많습니다.</div></li>
+    <li><span class="n">05</span><div class="t"><strong>6.4톤급 보트</strong>를 가지고 있어서 낚시도 배우고 즐길 수 있습니다.</div></li>
+    <li><span class="n">06</span><div class="t"><strong>주 5일 근무 · 2일 휴무</strong>이지만, 쉬는 날에도 호핑투어나 낚시 등 배를 타고 즐길 수 있습니다.</div></li>
+    <li><span class="n">07</span><div class="t"><strong>돌고래</strong>와 함께하는 프리다이빙·스쿠버다이빙의 기회도 있습니다.</div></li>
   </ol>
 </section>
 
-<!-- ④ 사진 -->
-<section class="photos">
-  <div class="grid">
-    <figure class="ph tall"><img src="img/park1.jpg"><figcaption>숙소 앞 바닷가 공원</figcaption></figure>
-    <figure class="ph tall"><img src="img/park2.jpg"><figcaption>산책길 너머 바다</figcaption></figure>
-    <figure class="ph wide"><img src="img/dolphin.jpg"><figcaption>돌고래를 만나는 바다</figcaption></figure>
-    <figure class="ph wide"><img src="img/room.jpg"><figcaption>스태프 숙소</figcaption></figure>
-  </div>
+<!-- 사진 -->
+<section class="white" style="padding-bottom:40px">
+  <div class="head" style="margin-bottom:0"><span class="no">02</span><h2>함께 지낼 곳</h2><span class="en">OUR PLACE</span></div>
 </section>
+<div class="gallery">
+  <div class="grid">
+    <figure class="ph tall"><div class="im"><img src="img/park1.jpg"></div><figcaption><b>A</b>숙소 앞 바닷가 공원</figcaption></figure>
+    <figure class="ph tall"><div class="im"><img src="img/park2.jpg"></div><figcaption><b>B</b>산책길 너머로 보이는 바다</figcaption></figure>
+    <figure class="ph wide"><div class="im"><img src="img/dolphin.jpg"></div><figcaption><b>C</b>보트 위에서 만나는 돌고래</figcaption></figure>
+    <figure class="ph wide"><div class="im"><img src="img/room.jpg"></div><figcaption><b>D</b>스태프 숙소</figcaption></figure>
+  </div>
+</div>
 
-<!-- ⑤ 수중 -->
+<!-- 수중 -->
 <section class="under">
-  <div class="eyebrow">UNDERWATER JEJU</div>
-  <h2>여러분이 구경하게 될<br>제주 바닷속 모습</h2>
-  <p class="lead">물을 좋아하시는 여러분이 만나게 될 제주도의 모습은 이렇습니다.<br>
-  <mark>배를 타고 갈 수 있는 문섬, 섶섬 등의 수중 모습</mark>입니다.</p>
+  <div class="head"><span class="no">03</span><h2>여러분이 만나게 될<br>제주의 바닷속</h2><span class="en">UNDERWATER</span></div>
+  <p class="lead">물을 좋아하시는 여러분이 구경하게 될 제주도의 모습은 이렇습니다.<br><b>배를 타고 갈 수 있는 문섬, 섶섬 등의 수중 모습</b>입니다.</p>
   <div class="stack">
     <img src="img/sea2.jpg">
     <img src="img/sea3.jpg">
   </div>
 </section>
 
-<!-- ⑥ 이런 분을 찾아요 -->
-<section class="who-sec">
-  <div class="eyebrow">WHO WE'RE LOOKING FOR</div>
-  <h2>저희가 함께하고 싶은 분</h2>
-  <ul class="clist">
-    <li><span>물놀이를 좋아하고 <mark>쉬는 날에도 물에서 놀고 싶은 분</mark></span></li>
-    <li><span><mark>물개로 태어날걸</mark> 하고 후회하시는 분</span></li>
-    <li><span>오붓하게 샵 식구들끼리 <mark>추억을 만들어 가실 분</mark></span></li>
-    <li><span><mark>프리다이빙 / 스쿠버다이빙 강사</mark>를 꿈꾸시는 분</span></li>
-  </ul>
-</section>
-
-<!-- ⑦ 게스트하우스 스탭과 다른 점 -->
-<section>
-  <div class="eyebrow">DIFFERENT</div>
-  <h2>게스트하우스 스태프와<br>다른 점</h2>
-  <ol class="nlist">
-    <li><span class="n">1</span><div class="t">다이빙 손님들과 함께하는 외부 저녁은 있을 수 있지만, <mark>매일 저녁 술자리 파티는 없습니다.</mark><small>파티는 저희끼리~ 즐깁니다.</small></div></li>
-    <li><span class="n">2</span><div class="t">개인 역량에 따라 강사 자격을 취득하시면, <mark>강사로서 샵에서 경험과 수익</mark>을 얻을 수 있습니다.</div></li>
-    <li><span class="n">3</span><div class="t">새로운 손님들과의 만남이 꾸준히 있습니다.<small>즐거운 물속에서 함께하겠죠?</small></div></li>
-    <li><span class="n">4</span><div class="t">간단한 샵·숙소 정리, 손님 장비 챙겨드리기, <mark>호핑투어 때 물에서 같이 놀면서 손님 지켜봐 주기</mark> 정도가 주된 업무입니다.</div></li>
-  </ol>
-  <div class="note">그래서 <mark>물고기 구경하고 물에서 노는 걸 누구보다 좋아하는 분</mark>이 지원하셨으면 좋겠습니다. ^^</div>
-</section>
-
-<!-- ⑧ 지원 내용 및 자격 -->
-<section class="info">
-  <div class="eyebrow">RECRUIT INFO</div>
-  <h2>지원 내용 및 자격</h2>
-  <div class="table">
-    <div class="row"><div class="k">모집 인원</div><div class="v">스태프 4명<small>남 / 나이 제한 없음</small></div></div>
-    <div class="row"><div class="k">모집 기간</div><div class="v">상시 모집</div></div>
-    <div class="row"><div class="k">급여</div><div class="v">기본 30만 원<small>본인의 역할에 따라 인센티브 가능</small></div></div>
-    <div class="row"><div class="k">숙식</div><div class="v">숙식 제공<small>식사는 순번을 정해서 준비</small></div></div>
-    <div class="row"><div class="k">근무 기간</div><div class="v">최소 2개월 이상 근무 가능한 분</div></div>
-    <div class="row"><div class="k">근무 시간</div><div class="v">주 5일 · 9시~17시 (유동적)<small>휴무 때도 바다 일정 가능</small></div></div>
-    <div class="row"><div class="k">우대 사항</div><div class="v">1종 운전면허 소지자</div></div>
-    <div class="row"><div class="k">참고</div><div class="v">고양이·강아지가 한 마리씩 있어요 🐱🐶<small>동물을 사랑하는 분이면 좋아요</small></div></div>
+<!-- 이런 분 -->
+<section class="who">
+  <div class="head"><span class="no">04</span><h2>저희가 함께하고 싶은 분</h2><span class="en">WHO</span></div>
+  <div class="wgrid">
+    <div class="w"><span class="n">01</span><p>물놀이를 좋아하고 쉬는 날에도 물에서 놀고 싶은 분</p></div>
+    <div class="w"><span class="n">02</span><p>‘물개로 태어날걸’<br>하고 후회하시는 분</p></div>
+    <div class="w"><span class="n">03</span><p>오붓하게 샵 식구들끼리 추억을 만들어 가실 분</p></div>
+    <div class="w"><span class="n">04</span><p>프리다이빙 / 스쿠버다이빙 강사를 꿈꾸시는 분</p></div>
   </div>
 </section>
 
-<!-- ⑨ 혜택 -->
+<!-- 다른 점 -->
+<section class="white">
+  <div class="head"><span class="no">05</span><h2>게스트하우스 스태프와 다른 점</h2></div>
+  <ol class="items">
+    <li><span class="n">01</span><div class="t">다이빙 손님들과 함께하는 외부 저녁은 있을 수 있지만, <strong>매일 저녁 술자리 파티는 없습니다.</strong><small>파티는 저희끼리~ 즐깁니다.</small></div></li>
+    <li><span class="n">02</span><div class="t">개인 역량에 따라 강사 자격을 취득하시면, <strong>강사로서 샵에서 경험과 수익</strong>을 얻을 수 있습니다.</div></li>
+    <li><span class="n">03</span><div class="t">새로운 손님들과의 만남이 꾸준히 있습니다.<small>즐거운 물속에서 함께하겠죠?</small></div></li>
+    <li><span class="n">04</span><div class="t">간단한 샵·숙소 정리, 손님 장비 챙겨드리기, <strong>호핑투어 때 물에서 같이 놀면서 손님 지켜봐 주기</strong> 정도가 주된 업무입니다.</div></li>
+  </ol>
+  <div class="closing">그래서 <span>물고기 구경하고 물에서 노는 걸<br>누구보다 좋아하는 분</span>이 지원하셨으면 좋겠습니다.</div>
+</section>
+
+<!-- 지원 내용 -->
 <section>
-  <div class="eyebrow">BENEFITS</div>
-  <h2>돈보다 더 중요한<br>혜택과 안내</h2>
+  <div class="head"><span class="no">06</span><h2>지원 내용 및 자격</h2><span class="en">DETAILS</span></div>
+  <div class="dl">
+    <div class="r"><div class="k">모집 인원</div><div class="v">스태프 4명 <span class="tag">남녀 무관</span><small>나이 제한 없음</small></div></div>
+    <div class="r"><div class="k">모집 기간</div><div class="v">상시 모집</div></div>
+    <div class="r"><div class="k">급여</div><div class="v">기본 30만 원<small>본인의 역할에 따라 인센티브 가능</small></div></div>
+    <div class="r"><div class="k">숙식</div><div class="v">숙식 제공<small>식사는 순번을 정해서 준비</small></div></div>
+    <div class="r"><div class="k">근무 기간</div><div class="v">최소 2개월 이상 근무 가능한 분</div></div>
+    <div class="r"><div class="k">근무 시간</div><div class="v">주 5일 · 9시~17시 (유동적)<small>휴무 때도 바다 일정 가능</small></div></div>
+    <div class="r"><div class="k">우대 사항</div><div class="v">1종 운전면허 소지자</div></div>
+    <div class="r"><div class="k">참고</div><div class="v">고양이·강아지가 한 마리씩 있어요<small>동물을 사랑하는 분이면 좋아요</small></div></div>
+  </div>
+</section>
+
+<!-- 혜택 -->
+<section class="white">
+  <div class="head"><span class="no">07</span><h2>돈보다 더 중요한 혜택</h2><span class="en">BENEFITS</span></div>
   <div class="ben">
-    <div class="card"><div class="num">BENEFIT 01</div>
-      <h3>근무 시작 시(2개월 기준) 프리다이빙 레벨 1·2 교육과 스쿠버다이빙 오픈워터 자격증 코스 무상 제공</h3>
-      <span class="val">자격증 코스 100만 원 상당</span></div>
-    <div class="card"><div class="num">BENEFIT 02</div>
-      <h3>2개월 근무 후 연장 근무 시 스쿠버다이빙 어드밴스드 교육 무상 제공</h3>
-      <span class="val">40만 원 상당</span></div>
-    <div class="card"><div class="num">BENEFIT 03</div>
-      <h3>성실하게 근무에 임해주는 스태프는 자체 평가 후 성과에 맞는 혜택 제공</h3></div>
-    <div class="card hl"><div class="num">BENEFIT 04</div>
-      <h3>기회가 될 때마다 다이빙을 즐기고 경험을 쌓으세요</h3>
-      <p>다이빙은 1회 5만 원+, 장비 대여는 하루 4만 원입니다.<br>매일매일 하루 다이빙 3회 기준이라면</p>
-      <div class="big">하루 20만 원어치 다이빙 무상 제공</div></div>
+    <div class="b"><div><div class="n">BENEFIT 01</div><h3>근무 시작 시(2개월 기준) 프리다이빙 레벨 1·2 교육과<br>스쿠버다이빙 오픈워터 자격증 코스 무상 제공</h3></div>
+      <div class="price"><small>VALUE</small>100만 원</div></div>
+    <div class="b"><div><div class="n">BENEFIT 02</div><h3>2개월 근무 후 연장 근무 시<br>스쿠버다이빙 어드밴스드 교육 무상 제공</h3></div>
+      <div class="price"><small>VALUE</small>40만 원</div></div>
+    <div class="b"><div><div class="n">BENEFIT 03</div><h3>성실하게 근무에 임해주는 스태프는<br>자체 평가 후 성과에 맞는 혜택 제공</h3></div></div>
+    <div class="feature"><div class="n">BENEFIT 04</div>
+      <p>다이빙은 1회 5만 원+, 장비 대여는 하루 4만 원입니다.<br>기회가 될 때마다 다이빙을 즐기고 경험을 쌓는다면, 하루 3회 기준</p>
+      <div class="big"><span>하루 20만 원</span>의 다이빙 비용을<br>무상으로 제공합니다.</div></div>
   </div>
   <p class="msg">저희 다이빙 샵에서 드릴 수 있는 최고의 혜택은 이런 부분일까 합니다.<br>
-  <b>좋은 조건과 환경에서 경험을 많이 쌓고 즐기셨으면 합니다. ~^^</b><br>
-  <span style="font-size:19px">* 이미 자격증이 있으신 분들은 별도 문의 주세요~</span></p>
+  <b>좋은 조건과 환경에서 경험을 많이 쌓고 즐기셨으면 합니다.</b>
+  <span class="ps">* 이미 자격증이 있으신 분들은 별도 문의 주세요.</span></p>
 </section>
 
-<!-- ⑩ 지원 방법 -->
-<section class="apply">
-  <div class="eyebrow">HOW TO APPLY</div>
-  <h2>지원 방법</h2>
-  <p class="lead" style="margin-bottom:18px">특별한 양식 없이~ 아래 내용만 보내주시면 됩니다 ^^</p>
+<!-- 지원 방법 -->
+<section class="apply" style="background:var(--cream)">
+  <div class="head"><span class="no">08</span><h2>지원 방법</h2><span class="en">HOW TO APPLY</span></div>
+  <p class="lead">특별한 양식 없이, 아래 내용만 보내주시면 됩니다.</p>
   <div class="req">
-    <span>📷 사진</span><span>✍️ 간단한 자기소개</span><span>📱 인스타 주소</span>
-    <span>📅 시작 가능 날짜</span><span>⏳ 근무 가능 기간</span><span>🧠 MBTI</span>
+    <div><b>01</b>사진</div><div><b>02</b>간단한 자기소개</div><div><b>03</b>인스타 주소</div>
+    <div><b>04</b>시작 가능 날짜</div><div><b>05</b>근무 가능 기간</div><div><b>06</b>MBTI</div>
   </div>
   <div class="contact">
-    <div class="ct kakao"><div class="l">카카오톡 채널 (추천)</div><div class="big">"에코다이버스"</div>
-      <div class="s">검색 후 채널 톡에 남겨주세요.<br>직원들이 함께 볼 수 있어요!</div></div>
-    <div class="ct tel"><div class="l">문자</div><div class="big">010-9537-3373</div>
+    <div class="ct k"><div class="l">KAKAOTALK · 추천</div><div class="big">“에코다이버스”</div>
+      <div class="s">카카오톡에서 검색 후 채널 톡에 남겨주세요.<br>직원들이 함께 볼 수 있어요.</div></div>
+    <div class="ct t"><div class="l">SMS</div><div class="big">010-9537-3373</div>
       <div class="s">문자로 보내주셔도 됩니다.</div></div>
   </div>
 </section>
 
 <footer>
-  <div class="logo">ECO<span>DIVERS</span></div>
-  <p>에코다이버스는 제주도 서귀포시 서귀포항에 위치해 있습니다.<br>
-  올해 새로 확장 이전해서 더욱 쾌적합니다. ^^</p>
-  <div class="cta">언제든 문의 주세요~</div>
+  <div class="brand">ECODIVERS</div>
+  <div class="sub">SCUBA · FREEDIVING · HOPPING TOUR</div>
+  <p>에코다이버스는 제주도 서귀포시 서귀포항에 위치해 있습니다.<br>올해 새로 확장 이전해서 더욱 쾌적합니다.</p>
+  <div class="cta">언제든 문의 주세요</div>
 </footer>
 
 </div>
